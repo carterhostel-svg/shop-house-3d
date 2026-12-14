@@ -17,7 +17,7 @@ button.on{outline:2px solid #3b82f6}
 </style></head><body>
 <div id="t"><b>Shop-House</b> · Store + Apartments · Drag to orbit</div>
 <div id="ui">
-<button id="bSh">Shutters</button><button id="bLb" class="on">Labels</button><button id="bRoof" class="on">Roof</button><button id="bUp" class="on">Upper floor</button><button id="bFr">Front</button><button id="bTop">Top</button><button id="bRes">Reset</button><button id="bPdf">PDF plan</button>
+<button id="bSh">Shutters</button><button id="bLb">Labels</button><button id="bRoof" class="on">Roof</button><button id="bUp" class="on">Upper floor</button><button id="bFr">Front</button><button id="bTop">Top</button><button id="bRes">Reset</button><button id="bPdf">PDF plan</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -142,6 +142,7 @@ R.domElement.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o
  P.set(e.pointerId,e)});
 R.domElement.addEventListener('wheel',e=>{e.preventDefault();r=Math.min(70,Math.max(5,r*(1+e.deltaY*.001)))},{passive:false});
 const tog=(id,fn)=>{const b=document.getElementById(id);b.onclick=()=>fn(b)};
+labels.forEach(l=>l.visible=false);
 tog('bLb',b=>{b.classList.toggle('on');const v=b.classList.contains('on');labels.forEach(l=>l.visible=v)});
 tog('bRoof',b=>{b.classList.toggle('on');RF.visible=b.classList.contains('on')});
 tog('bUp',b=>{b.classList.toggle('on');U.visible=b.classList.contains('on')});
